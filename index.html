@@ -65,6 +65,10 @@ a{color:var(--teal-ink)}
 .hero .wrap{position:relative;padding-block:56px 64px;display:grid;gap:36px}
 .brand{display:flex;align-items:center;gap:16px}
 .brand img{display:block;width:min(100%, 560px);height:auto}
+@media (max-width:600px){
+  :root:not([data-theme="dark"]) .brand{position:relative;isolation:isolate}
+  :root:not([data-theme="dark"]) .brand::before{content:"";position:absolute;inset:-20px -12px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 48%,rgba(255,255,255,0) 78%)}
+}
 .brand svg{width:clamp(64px,9vw,92px);height:auto;flex:none}
 .brand .word{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
 .brand .word b{font:500 clamp(34px,6vw,62px)/1 var(--f-mark);letter-spacing:.42em;margin-right:-.42em}
@@ -202,7 +206,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:900;text-transform:uppercase;l
 .lvl{font-size:13px;color:var(--grey);font-weight:700}
 .tag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;white-space:nowrap}
 .tag.strong{background:#DDF1F5;color:var(--teal-ink)}
-.tag.grow{background:var(--ink);color:#fff}
+.tag.grow{background:#ffdb70;color:#332500}
 .tag.ok{background:#F0F2F2;color:#59666A}
 .note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--ink);background:var(--mist);max-width:80ch}
 
@@ -234,7 +238,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:900;text-transform:uppercase;l
 :root[data-theme="dark"] .pip.on{background:var(--teal)}
 :root[data-theme="dark"] .tag.strong{background:#29545a;color:#c6f5f8}
 :root[data-theme="dark"] .tag.ok{background:#34474a;color:#e0eded}
-:root[data-theme="dark"] .tag.grow{background:#dcebed;color:#152426}
+:root[data-theme="dark"] .tag.grow{background:#ffdb70;color:#332500}
 </style>
 </head>
 <body>
@@ -291,6 +295,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:900;text-transform:uppercase;l
   <section id="projecten"><div class="wrap">
     <h2 class="band"><span class="nl">Projecten voor klanten</span><span class="en">Client projects</span></h2>
     <div class="projects" id="projects"></div>
+    <p class="also" id="also"></p>
   </div></section>
 
   <section id="skills"><div class="wrap">
@@ -396,7 +401,7 @@ const C = {
       title: { nl: "Voorspellende koppelingen voor pallets en containers", en: "Predictive integrations for pallets and containers" },
       problem: { nl: "Klanten wilden vooraf weten wanneer pallets en containers opgehaald, geleverd of onderhouden moesten worden.", en: "Customers wanted to know in advance when pallets and containers should be collected, delivered or serviced." },
       did: { nl: "Als lead developer/architect microservice-koppelingen met externe partners gebouwd, met berichtenverkeer via RabbitMQ en MassTransit, in een hybride on-prem/Azure-omgeving.", en: "As lead developer/architect, built microservice integrations with external partners, messaging via RabbitMQ and MassTransit, in a hybrid on-prem/Azure environment." },
-      tech: ["Microservices", "RabbitMQ", "MassTransit", "Azure", "Vue.js"] },
+      tech: [".NET", "Microservices", "RabbitMQ", "MassTransit", "Azure", "Vue.js"] },
     { id: "energy", sector: "energy", sectorL: { nl: "Energie", en: "Energy" }, year: "2022 – 2023",
       title: { nl: "Migratie van .NET 6 naar .NET 7", en: "Migrating from .NET 6 to .NET 7" },
       problem: { nl: "Generieke applicaties en packages, gebruikt door andere teams, moesten zonder verstoring naar een nieuwe .NET-versie.", en: "Shared applications and packages used by other teams had to move to a new .NET version without disruption." },
@@ -471,6 +476,8 @@ C.projects[0].year = "2024 – 2026";
 C.projects[0].sectorL = { nl: "Accountancy", en: "Accountancy" };
 C.projects[0].did = { nl: "Functionaliteit ontwikkeld en getest op basis van eigen analyses; een grote workflow opgesplitst in kleinere processen en ontwikkelaars begeleid.", en: "Developed and tested features from my own analyses, split a large workflow into smaller processes and supported developers." };
 C.projects[0].tech = [".NET", "Blazor", "Azure DevOps", "Microservices", "Docker"];
+C.projects[1].client = "IPP-PRS";
+C.projects[2].client = "Greenchoice";
 C.projects[2].problem = { nl: "Authenticatie- en autorisatiecomponenten moesten van .NET 6 naar .NET 7 worden gemigreerd.", en: "Authentication and authorisation components needed to migrate from .NET 6 to .NET 7." };
 C.projects[2].did = { nl: "Bijgedragen aan planning, coördinatie en uitvoering; beveiligingscomponenten aangepast of herbouwd en als NuGet-packages beschikbaar gesteld.", en: "Helped plan, coordinate and execute the migration; adapted or rebuilt security components and made them available as NuGet packages." };
 C.projects[2].tech = [".NET 6/7", "Azure DevOps", "IdentityServer", "NuGet", "xUnit"];
@@ -479,8 +486,8 @@ C.projects[3].sectorL = { nl: "Toerisme & recreatie", en: "Tourism & leisure" };
 C.projects[3].title = { nl: "Multitenant boekingsplatform voor arrangementen", en: "Multi-tenant booking platform for activities" };
 C.projects[3].problem = { nl: "Een nieuw multitenant platform moest gasten van hotels en vakantieparken extra arrangementen laten boeken.", en: "A new multi-tenant platform needed to let hotel and holiday park guests book additional activities." };
 C.projects[3].did = { nl: "User stories uitgewerkt en meegedacht over architectuur, boekings- en betalingsflows en de koppeling met het betalingsplatform via Azure Functions.", en: "Implemented user stories and contributed to architecture, booking and payment flows and the Azure Functions payment integration." };
-C.projects[3].tech = [".NET", "Azure Functions", "Vue 3", "EF Core", "xUnit"];
-C.projects.splice(1, 0, { id: "access-management", sectorL: { nl: "Toegangsbeheer", en: "Access management" }, year: "2024 – 2026", title: { nl: "Bestelproces voor toegangspassen en tokens", en: "Ordering process for access passes and tokens" }, problem: { nl: "Het bestaande bestelproces tussen de organisatie en leveranciers van passen en tokens moest worden vernieuwd.", en: "The existing ordering process between the organisation and suppliers of passes and tokens needed renewal." }, did: { nl: "Binnen een Scrumteam een nieuwe bestelstraat ontwikkeld; wijzigingen worden via berichten verwerkt met Azure Functions en Azure Service Bus.", en: "Developed a new ordering flow in a Scrum team, processing changes through messages with Azure Functions and Azure Service Bus." }, tech: ["Azure Functions", "Azure Service Bus", "Microservices", "Scrum"] });
+C.projects[3].tech = [".NET", "Azure Functions", "Vue.js", "EF Core", "xUnit"];
+C.projects.splice(1, 0, { id: "access-management", sectorL: { nl: "Toegangsbeheer", en: "Access management" }, year: "2024 – 2026", title: { nl: "Bestelproces voor toegangspassen en tokens", en: "Ordering process for access passes and tokens" }, problem: { nl: "Het bestaande bestelproces tussen de organisatie en leveranciers van passen en tokens moest worden vernieuwd.", en: "The existing ordering process between the organisation and suppliers of passes and tokens needed renewal." }, did: { nl: "Binnen een Scrumteam een nieuwe bestelstraat ontwikkeld; wijzigingen worden via berichten verwerkt met Azure Functions en Azure Service Bus.", en: "Developed a new ordering flow in a Scrum team, processing changes through messages with Azure Functions and Azure Service Bus." }, tech: [".NET", "Azure Functions", "Azure Service Bus", "Microservices", "Scrum"] });
 // Ratings are retained from the original portfolio as a self-assessment, not from the CV.
 
 
@@ -502,23 +509,25 @@ C.skills.forEach(group => group.items.forEach(item => { item[0] = cvSkillNames[i
 C.skills.find(group => group.key === "backend").items = C.skills.find(group => group.key === "backend").items.filter(item => item[0] !== "CQRS");
 C.skills.find(group => group.key === "backend").items = C.skills.find(group => group.key === "backend").items.filter(item => item[0] !== "Identity Server");
 C.skills.find(group => group.key === "backend").items.find(item => item[0] === "RabbitMQ")[1] = 3;
-C.skills.find(group => group.key === "data").items.find(item => item[0] === "Cosmos DB")[1] = 2;
+C.skills.find(group => group.key === "data").items.find(item => item[0] === "Cosmos DB").splice(1, 2, 1, true);
 C.skills.find(group => group.key === "frontend").items.find(item => item[0] === "TypeScript / JavaScript")[1] = 3;
 C.skills.find(group => group.key === "frontend").items.forEach(item => {
-  if (item[0] === "Blazor" || item[0] === ".NET MAUI") item[1]++;
+  if (item[0] === ".NET MAUI") item[1]++;
 });
 const frontendSkills = C.skills.find(group => group.key === "frontend").items;
+frontendSkills.find(item => item[0] === "Blazor")[2] = true;
 frontendSkills.splice(frontendSkills.findIndex(item => item[0] === ".NET MAUI") + 1, 0, ["React", 2]);
-C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Azure App Service / Functions / Service Bus")[1] = 4;
-C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Azure DevOps / CI-CD")[1] = 3;
+C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Azure App Service / Functions / Service Bus").splice(1, 2, 3, true);
+C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Azure DevOps / CI-CD").splice(1, 2, 2, true);
 C.skills.find(group => group.key === "quality").items = C.skills.find(group => group.key === "quality").items.filter(item => item[0] !== "SonarCloud / SonarQube");
 C.skills.find(group => group.key === "work").items.find(item => item[0] === "Scrum / Agile")[1] = 4;
 C.skills.find(group => group.key === "ai").items.find(item => item[0] === "Claude Code")[2] = false;
-C.skills.find(group => group.key === "ai").items.find(item => item[0] === "Claude Code")[1] = 4;
+C.skills.find(group => group.key === "ai").items.find(item => item[0] === "Claude Code")[1] = 3;
+C.skills.find(group => group.key === "ai").items.find(item => item[0] === "GitHub Copilot").splice(1, 2, 3, true);
 const addCvSkills = (key, items) => C.skills.find(group => group.key === key).items.push(...items.map(name => [name, null]));
 addCvSkills("cloud", ["Git", "GitHub"]);
 C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Git")[1] = 4;
-C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "GitHub")[1] = 4;
+C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "GitHub").splice(1, 2, 3, true);
 addCvSkills("work", ["SAFe"]);
 C.skills.find(group => group.key === "work").items.find(item => item[0] === "SAFe")[1] = 2;
 C.skills.push({ cat: { nl: "Tools", en: "Tools" }, key: "tools", items: [["Visual Studio", 4], ["Visual Studio Code", 3], ["Rider", 3]] });
@@ -630,9 +639,10 @@ $("trainings").innerHTML = C.trainings.map(([n,y])=>`<li><span>${n}</span><em>${
 
 $("projects").innerHTML = C.projects.map(p=>`<article class="proj">
   <header><span class="s">${T(p.sectorL)}</span><span>${p.year}</span></header>
-  <div class="body"><h3>${T(p.title)}</h3>
+  <div class="body">${p.client ? `<span class="client">${T(p.client)}</span>` : ""}<h3>${T(p.title)}</h3>
   <dl><div><dt>${BI("Vraagstuk","Challenge")}</dt><dd>${T(p.problem)}</dd></div><div><dt>${BI("Mijn rol &amp; aanpak","My role &amp; approach")}</dt><dd>${T(p.did)}</dd></div></dl>
   ${chips(p.tech)}</div></article>`).join("");
+$("also").innerHTML = `<span>${BI("Ook gewerkt voor","Also worked for")}</span>` + ["Randstad", "VWV-Group", "Carestream", "Rabobank", "ABN-Amro", "Mediq"].map(name=>`<span>${name}</span>`).join("");
 
 const pips = l => l == null ? "—" : `<span class="pips lv${l}" aria-label="${l}/5">${[1,2,3,4,5].map(i=>`<span class="pip ${i<=l?"on":""}"></span>`).join("")}</span>`;
 const status = (l,g) => l == null ? BI("Niet beoordeeld","Not rated") : g ? `<span class="tag grow">${BI("Groeipunt","Growing")}</span>` : l>=4 ? `<span class="tag strong">${BI("Sterk","Strong")}</span>` : `<span class="tag ok">${BI("Op niveau","Solid")}</span>`;
