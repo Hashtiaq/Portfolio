@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashtiaq Allahi | Senior .NET Developer</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('ha-theme') === 'dark' ? 'dark' : 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Oswald:wght@500&display=swap">
+<style>
+/* Layout: the flyer itself as hero (white→grey→teal, black corner, # watermark, black contact bar),
+   then a CV-style document: teal label bands, black table heads, teal accents. Single committed light look. */
+:root{
+  --teal:#44B5C8; --teal-deep:#1F7F91; --teal-ink:#0E5664;
+  --ink:#0B0B0B; --paper:#FFFFFF; --mist:#EEF3F4; --grey:#5F6B6D; --line:#D6E2E4;
+  --f-display:"Lato",system-ui,sans-serif; --f-body:"Lato",system-ui,sans-serif; --f-mark:"Oswald","Arial Narrow",sans-serif;
+  color-scheme:light;
+}
+:root:not([data-lang="en"]) .en{display:none!important}
+:root[data-lang="en"] .nl{display:none!important}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--f-body)}
+a{color:var(--teal-ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.top .mini{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:500 15px/1 var(--f-mark);letter-spacing:.42em}
+.top .mini img{display:block;width:190px;height:auto}
+.top .mini svg{width:30px;height:30px}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.top nav a{color:#cfd8da;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.top nav a:hover{color:var(--teal)}
+.menu-toggle{display:none;background:none;border:1px solid #3a4446;border-radius:6px;color:#fff;font:700 13px/1 var(--f-body);padding:10px 12px;cursor:pointer}
+.lang{display:flex;border:1px solid #3a4446;border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:#cfd8da;font:700 12px/1 var(--f-body);padding:8px 10px;cursor:pointer;letter-spacing:.08em}
+.lang button[aria-pressed="true"]{background:var(--teal);color:var(--ink)}
+.theme-toggle{background:none;border:1px solid #3a4446;border-radius:6px;color:#cfd8da;font:700 12px/1 var(--f-body);padding:10px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{color:#fff;border-color:var(--teal)}
+.theme-toggle .to-light{display:none}
+:root[data-theme="dark"] .theme-toggle .to-light{display:inline}
+:root[data-theme="dark"] .theme-toggle .to-dark{display:none}
+@media (max-width:820px){
+  .menu-toggle{display:block}
+  .top nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 20px 18px;background:var(--ink);flex-direction:column;gap:0;box-shadow:0 6px 12px rgba(0,0,0,.2)}
+  .top nav.is-open{display:flex}
+  .top nav a{padding:10px 0}
+  .lang{margin-left:auto}
+  .menu-toggle,.lang button,.theme-toggle{min-height:44px}
+  .top .wrap{gap:10px}
+}
+
+/* hero = the flyer */
+.hero{position:relative;overflow:hidden;color:var(--ink);
+  background:
+    radial-gradient(70% 90% at 0% 0%, #fff 0%, rgba(255,255,255,.85) 22%, rgba(255,255,255,0) 60%),
+    radial-gradient(55% 75% at 100% 0%, #000 0%, rgba(0,0,0,.75) 25%, rgba(0,0,0,0) 65%),
+    linear-gradient(160deg,#a9b1b3 0%,#7b9499 35%,#4f9fae 70%,#45bad0 100%);}
+.hero .wm{position:absolute;right:4%;top:12%;width:min(34vw,360px);color:#0d3f48;opacity:.45;pointer-events:none}
+.hero .wrap{position:relative;padding-block:56px 64px;display:grid;gap:36px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{display:block;width:min(100%, 560px);height:auto}
+.brand svg{width:clamp(64px,9vw,92px);height:auto;flex:none}
+.brand .word{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.brand .word b{font:500 clamp(34px,6vw,62px)/1 var(--f-mark);letter-spacing:.42em;margin-right:-.42em}
+@media (max-width:480px){.brand .word b{letter-spacing:.28em;margin-right:-.28em;font-size:30px}}
+.brand .word small{font:900 clamp(13px,1.6vw,18px)/1 var(--f-body);letter-spacing:.2em;margin-top:8px}
+.hero h1{margin:0;font:900 clamp(32px,6.2vw,74px)/1.02 var(--f-display);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;max-width:15ch}
+.hero h1 .avail{display:block;color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.hero .stack{font-size:clamp(17px,2vw,22px);font-weight:700;margin:0;max-width:60ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:18px;font-weight:300;color:#0d1f22}
+.hero .meta strong{font-weight:700}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:8px;font:900 14px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.4)}
+.btn:hover{transform:translateY(-1px)}
+.bar{background:var(--ink);color:#fff}
+.bar .wrap{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px 56px;padding-block:18px;font:400 clamp(16px,2.2vw,24px)/1.3 var(--f-body);letter-spacing:.02em}
+.bar .item{display:flex;align-items:center;gap:12px}
+.bar .item span[data-copytext]{font-weight:700;overflow-wrap:anywhere}
+.bar .item a[data-copytext]{color:inherit;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.bar .item a[data-copytext]:hover{text-decoration:underline}
+@media (max-width:600px){.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:420px}.bar .item{display:flex;justify-content:flex-start;gap:10px;min-width:0}.bar .copy{flex:none;min-width:76px;text-align:center}}
+@media (max-width:600px){.hero h1,.foot h2{overflow-wrap:anywhere}.dip .hd{flex-wrap:wrap;gap:4px 16px}.proj header{flex-wrap:wrap}.bar .copy{min-height:44px}}
+.copy{background:none;border:1px solid #3a4446;color:#cfd8da;border-radius:6px;font:700 11px/1 var(--f-body);padding:6px 8px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+.copy[data-done]{background:var(--teal);color:var(--ink);border-color:var(--teal)}
+
+/* CV-style section bands */
+section{padding-block:56px 8px}
+.band{background:var(--teal);color:#fff;font:900 15px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;margin:0 0 28px}
+.band small{font-weight:400;letter-spacing:.04em;text-transform:none;opacity:.9;margin-left:10px}
+h3{font:900 21px/1.25 var(--f-display);margin:0}
+.sub{color:var(--teal-deep);font-weight:700;font-size:15px}
+.muted{color:var(--grey)}
+
+/* profile */
+.profile{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.profile p{margin:0 0 14px;max-width:62ch}
+.profile p:first-child{font-size:19px;line-height:1.55}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:3px solid var(--ink)}
+.facts div{padding:18px 4px;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){border-right:1px solid var(--line)}
+.facts div:nth-child(even){padding-left:18px}
+.facts b{display:block;font:900 44px/1 var(--f-display);color:var(--teal-deep);font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--grey);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+@media (max-width:820px){.profile{grid-template-columns:1fr}}
+
+/* education & certs */
+.edu{display:grid;grid-template-columns:1fr;gap:0}
+@media (max-width:860px){.edu{grid-template-columns:1fr}}
+.dip{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.dip .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.dip h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#596366}
+.dip .yr{font-style:italic;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.label{font:900 13px/1 var(--f-body);text-transform:uppercase;letter-spacing:.1em;color:var(--teal-deep);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{background:var(--ink);color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+.tbl th:last-child{background:var(--teal);text-align:right}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700}
+.tbl td:last-child{text-align:right;color:var(--teal-deep);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.planned td:last-child{color:var(--teal)}
+.scroll{overflow-x:auto}
+details{margin-top:26px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--teal-deep)}
+#opleiding details > summary{background:var(--mist);color:var(--teal-ink);padding:9px 10px;display:flex;align-items:center;gap:4px;list-style:none}
+#opleiding details{margin-top:0}
+#opleiding details + details, #opleiding .edu + details{margin-top:4px}
+#opleiding details > summary::-webkit-details-marker{display:none}
+#opleiding details > summary::after{content:"+";font-size:20px;line-height:1;margin-left:auto}
+#opleiding details[open] > summary::after{content:"−"}
+#edu .dip{padding:16px 0;margin:0;border-bottom:0}
+#opleiding details[open] > .scroll{padding-bottom:16px}
+#certs td{padding:6px 0;border-bottom:1px dotted var(--line);font:400 15px/1.65 var(--f-body);color:var(--ink)}
+#certs tbody tr:last-child td{border-bottom:0}
+#certs td:last-child{font-style:italic;color:var(--grey)}
+.trainings{columns:2 300px;column-gap:40px;margin:0;padding:0;list-style:none;font-size:15px}
+.trainings li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px dotted var(--line);break-inside:avoid}
+.trainings em{color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* experience */
+.job{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--line)}
+.job h3{text-transform:uppercase;font-size:18px;letter-spacing:.02em}
+.job .period{font-style:italic;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.job p{grid-column:1/-1;margin:10px 0 12px;max-width:75ch}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{font-size:12.5px;padding:4px 9px;border-radius:5px;background:var(--mist);color:#21393d;font-weight:700}
+.sector{display:inline-block;margin-left:8px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep)}
+.earlier th:last-child{text-align:left}
+.earlier td{font-style:italic;font-weight:400!important}
+.earlier td:last-child{text-align:left;color:var(--teal-deep);font-weight:400}
+.earlier tbody tr:nth-child(odd){background:#F6F9F9}
+.earlier td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:760px){.projects{grid-template-columns:1fr}}
+.proj{border:1px solid var(--line);border-radius:12px 12px 28px 12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.proj header{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.proj header .s{color:var(--teal)}
+.proj .body{padding:20px 18px 22px;display:grid;gap:12px;flex:1}
+.proj .client{font-size:13px;color:var(--grey);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.proj dl{margin:0;display:grid;gap:10px}
+.proj dt{font:900 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.1em;color:var(--teal-deep)}
+.proj dd{margin:4px 0 0;font-size:15px}
+.proj .chips{margin-top:auto}
+.also{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-weight:700;color:#3c4648}
+.also span:first-child{font:900 13px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+
+/* skills matrix */
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 20px;font-size:14px;color:var(--grey)}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.matrix{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.matrix th{text-align:left;font:900 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.1em;color:#fff;background:var(--ink);padding:10px}
+.matrix th.c{text-align:center}
+.matrix tr.cat td{background:var(--mist);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;color:var(--teal-ink);padding:9px 10px;border-top:4px solid var(--paper)}
+.matrix .cat button{width:100%;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;padding:0;display:flex;justify-content:space-between;align-items:center}
+.matrix .cat button::after{content:"+";font-size:20px;line-height:1}
+.matrix .cat button[aria-expanded="true"]::after{content:"−"}
+.matrix tr[hidden]{display:none}
+.matrix td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.matrix td.c{text-align:center}
+@media (max-width:600px){
+  .matrix{min-width:0}
+  .matrix thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .matrix tbody,.matrix tr{display:block}
+  .matrix tr:not(.cat):not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line);column-gap:8px}
+  .matrix tr:not(.cat) td{padding:0;border:0}
+  .matrix tr:not(.cat) td:first-child{grid-column:1/-1;margin-bottom:6px;font-weight:700;overflow-wrap:anywhere}
+  .matrix tr.cat td{display:block}
+}
+.pips{display:inline-flex;gap:4px;vertical-align:middle}
+.pip{width:16px;height:16px;border-radius:3px 3px 7px 3px;background:#E1E8E9}
+.pip.on{background:var(--teal)}
+.lv5 .pip.on{background:var(--teal-ink)}
+.lvl{font-size:13px;color:var(--grey);font-weight:700}
+.tag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.tag.strong{background:#DDF1F5;color:var(--teal-ink)}
+.tag.grow{background:var(--ink);color:#fff}
+.tag.ok{background:#F0F2F2;color:#59666A}
+.note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--ink);background:var(--mist);max-width:80ch}
+
+/* footer */
+.foot{margin-top:64px}
+.foot .hero .wrap{padding-block:96px}
+.foot .hero .wm{opacity:.45}
+.foot h2{margin:0;font:900 clamp(28px,4.4vw,48px)/1.05 var(--f-display);text-transform:uppercase;text-wrap:balance}
+.fine{background:var(--ink);color:#8a9799;font-size:13px;border-top:1px solid #222}
+.fine .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:14px}
+.fine a{color:#cfd8da}
+
+/* Dark theme */
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121b1d;--mist:#233438;--grey:#b0c1c3;--line:#3a5154;--teal-deep:#75d0dc;--teal-ink:#a2e3eb}
+:root[data-theme="dark"] body{color:#edf4f4}
+:root[data-theme="dark"] .hero{color:#f3f8f8;background:radial-gradient(70% 90% at 0% 0%,#31636a 0%,rgba(49,99,106,.65) 22%,rgba(49,99,106,0) 60%),radial-gradient(55% 75% at 100% 0%,#050909 0%,rgba(5,9,9,.75) 25%,rgba(5,9,9,0) 65%),linear-gradient(160deg,#14272a 0%,#1a373c 35%,#20525a 100%)}
+:root[data-theme="dark"] .hero .wm{color:#58bac8;opacity:.22}
+:root[data-theme="dark"] .band{background:#1f7180}
+:root[data-theme="dark"] .btn{border-color:#9cdee7}
+:root[data-theme="dark"] .btn.dark{background:#9cdee7;color:#102124}
+:root[data-theme="dark"] .btn.ghost{color:#f3f8f8;background:rgba(255,255,255,.07)}
+:root[data-theme="dark"] .facts{border-top-color:#9cdee7}
+:root[data-theme="dark"] .dip h3{color:#d4e4e6}
+:root[data-theme="dark"] #certs td{color:#edf4f4}
+:root[data-theme="dark"] #certs td:last-child{color:var(--grey)}
+:root[data-theme="dark"] .proj{background:#1a282b}
+:root[data-theme="dark"] .chips li{color:#deeff1}
+:root[data-theme="dark"] .pip{background:#42575a}
+:root[data-theme="dark"] .pip.on{background:var(--teal)}
+:root[data-theme="dark"] .tag.strong{background:#29545a;color:#c6f5f8}
+:root[data-theme="dark"] .tag.ok{background:#34474a;color:#e0eded}
+:root[data-theme="dark"] .tag.grow{background:#dcebed;color:#152426}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ <span class="nl">Menu</span><span class="en">Menu</span></button>
+    <nav id="mainNav" aria-label="Secties">
+      <a href="#profiel"><span class="nl">Profiel</span><span class="en">Profile</span></a>
+      <a href="#opleiding"><span class="nl">Opleiding</span><span class="en">Education</span></a>
+      <a href="#projecten"><span class="nl">Projecten</span><span class="en">Projects</span></a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Taal / Language">
+      <button type="button" data-setlang="nl">NL</button><button type="button" data-setlang="en">EN</button>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span class="to-dark">☾ <span class="nl">Donker</span><span class="en">Dark</span></span><span class="to-light">☀ <span class="nl">Licht</span><span class="en">Light</span></span></button>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wm" id="wm1"></div>
+    <div class="wrap">
+      <div class="brand"><img id="brandLogo" src="logo/Logo_def_zwart_1.png" alt="Ashtiaq Coding"></div>
+      <h1>Senior Fullstack/.NET Developer</h1>
+      <p class="stack">Stack: <span id="stack"></span></p>
+      <div class="cta">
+        <a class="btn dark" href="#contact"><span class="nl">Neem contact op</span><span class="en">Get in touch</span></a>
+        <a class="btn ghost" href="#projecten"><span class="nl">Bekijk projecten</span><span class="en">View projects</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="bar" id="bar1"></div>
+
+  <section id="profiel"><div class="wrap">
+    <h2 class="band"><span class="nl">Profiel</span><span class="en">Profile</span></h2>
+    <div class="profile"><div id="about"></div><div class="facts" id="facts"></div></div>
+  </div></section>
+
+  <section id="opleiding"><div class="wrap">
+    <h2 class="band"><span class="nl">Opleiding &amp; certificering</span><span class="en">Education &amp; certification</span></h2>
+    <div class="edu">
+      <details><summary><span class="nl">Afgeronde opleidingen</span><span class="en">Completed education</span> (<span id="eduCount"></span>)</summary><div id="edu"></div></details>
+      <details><summary><span class="nl">Certificaten</span><span class="en">Certificates</span> (<span id="certCount"></span>)</summary><div class="scroll"><table class="tbl" id="certs"></table></div></details>
+    </div>
+    <details>
+      <summary><span class="nl">Trainingen &amp; cursussen</span><span class="en">Trainings &amp; courses</span> (<span id="trCount"></span>)</summary>
+      <ul class="trainings" id="trainings"></ul>
+    </details>
+  </div></section>
+
+
+  <section id="projecten"><div class="wrap">
+    <h2 class="band"><span class="nl">Projecten voor klanten</span><span class="en">Client projects</span></h2>
+    <div class="projects" id="projects"></div>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <h2 class="band">Skills matrix <small><span class="nl">waar ik sterk in ben en waar ik aan werk</span><span class="en">what I'm strong at and what I'm working on</span></small></h2>
+    <div class="legend" id="legend"></div>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+  </div></section>
+
+  <div class="foot" id="contact">
+    <div class="hero">
+      <div class="wm" id="wm2"></div>
+      <div class="wrap">
+        <h2><span class="nl">Samen bouwen aan slimme .NET-oplossingen?</span><span class="en">Let's build smarter .NET solutions together.</span></h2>
+      </div>
+    </div>
+    <div class="bar" id="bar2"></div>
+    <div class="fine"><div class="wrap"><span>© 2026 Hashtiaq Coding</span><span><a id="li" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+  </div>
+</main>
+
+<script>
+/* Shared bilingual content for all three samples. Edit here, then rebuild. */
+const C = {
+  name: "Ashtiaq Allahi",
+  contact: {
+    email: "ashtiaq@hashtiaq-coding.nl",
+    phone: "+31 6 2783 7295",
+    phoneHref: "+31627837295",
+    web: "hashtiaq-coding.nl",
+    webHref: "https://www.hashtiaq-coding.nl",
+    linkedin: "linkedin.com/in/ashtiaq-allahi-193a8421",
+    linkedinHref: "https://www.linkedin.com/in/ashtiaq-allahi-193a8421",
+    location: { nl: "Nederland / België", en: "Netherlands / Belgium" },
+    availability: { nl: "Per direct, 32–40 uur", en: "Available now, 32–40 hrs/week" },
+    base: { nl: "Rotterdam", en: "Rotterdam" }
+  },
+  role: { nl: "Freelance Senior Fullstack / .NET Developer", en: "Freelance Senior Fullstack / .NET Developer" },
+  tagline: {
+    nl: "Ik bouw robuuste .NET-backends, microservices en webapplicaties in Azure. Zorgvuldig, overzichtelijk en met kwaliteit als uitgangspunt.",
+    en: "I build robust .NET backends, microservices and web applications on Azure. Careful, well-structured, and with quality as the starting point."
+  },
+  stack: ".NET (Core) · C# · Azure · SQL · Angular / Vue.js / React / Blazor · Copilot / Claude Code",
+  about: {
+    nl: [
+      "Ik ben Ashtiaq Allahi, senior fullstack .NET developer uit Rotterdam. Sinds 2008 bouw ik software in het Microsoft-ecosysteem: van REST API's en microservices tot complete webapplicaties die draaien in Azure.",
+      "Ik heb veel affiniteit met alles wat met IT te maken heeft. Ik werk hard, streef naar kwaliteit en wil mezelf en waar mogelijk anderen constant verbeteren. Daarom review ik graag code, schrijf ik testbare software en denk ik mee over architectuur.",
+      "Mijn werk is zorgvuldig en overzichtelijk, zodat het resultaat ook na oplevering goed te onderhouden is. Op dit moment verdiep ik me in AI-ondersteund ontwikkelen met GitHub Copilot en Claude Code."
+    ],
+    en: [
+      "I'm Ashtiaq Allahi, a senior fullstack .NET developer from Rotterdam. Since 2008 I've been building software in the Microsoft ecosystem: from REST APIs and microservices to complete web applications running on Azure.",
+      "I have a strong affinity with everything IT. I work hard, aim for quality and keep improving myself and, where I can, the people around me. That's why I enjoy reviewing code, writing testable software and contributing to architecture.",
+      "My work is careful and well-structured, so the result stays maintainable long after delivery. Right now I'm deepening my skills in AI-assisted development with GitHub Copilot and Claude Code."
+    ]
+  },
+  facts: [
+    { n: "18", l: { nl: "jaar ervaring", en: "years of experience" } },
+    { n: "17", l: { nl: "organisaties", en: "organisations" } },
+    { n: "4", l: { nl: "certificeringen", en: "certifications" } },
+    { n: "16", l: { nl: "trainingen", en: "trainings" } }
+  ],
+  education: [
+    { title: { nl: "HBO Informatica (Software Engineering)", en: "BSc Computer Science (Software Engineering)" },
+      school: "Hogeschool Rotterdam", place: "Rotterdam", years: "2005 – 2009",
+      note: { nl: "Diploma behaald", en: "Diploma obtained" } },
+    { title: { nl: "HAVO", en: "HAVO (senior general secondary education)" },
+      school: "City College / Albeda", place: "Rotterdam", years: "1993 – 1998",
+      note: { nl: "Diploma behaald", en: "Diploma obtained" } }
+  ],
+  certs: [
+    { name: "GitHub Copilot", by: "GitHub", year: "2026", planned: true, when: "10-2026" },
+    { name: "GitHub Actions", by: "GitHub", year: "2026", planned: true, when: "09-2026" },
+    { name: "GitHub Foundations", by: "GitHub", year: "2026", planned: true, when: "07-2026" },
+    { name: "MS 70-483: Programming in C#", by: "Microsoft", year: "2019" },
+    { name: "HL7 v2", by: "IHE Academy", year: "2015" },
+    { name: "Sitecore CEP 7", by: "Sitecore", year: "2014" },
+    { name: "MS 70-480: Programming in HTML5 with JavaScript and CSS3", by: "Microsoft", year: "2014" }
+  ],
+  trainings: [
+    ["AI Assisted Development with GitHub Copilot (u2u.be)", "2025"],
+    ["GitHub Copilot in Practice", "2025"],
+    ["Azure Foundations", "2025"],
+    ["React 18 Path", "2024/25"],
+    ["Microservices: RabbitMQ with MassTransit", "2023"],
+    ["Microsoft Azure Developer", "2020"],
+    ["Developing with .NET on Microsoft Azure", "2019"],
+    ["Building ASP.NET Web API OData Services", "2019"],
+    ["Microservices: Architecture", "2019"],
+    ["Microservices: Fundamentals", "2019"],
+    ["Build an app with ASP.NET Core and Angular from scratch", "2018"],
+    ["Web Development with Angular & Bootstrap", "2018"],
+    ["Xamarin Forms: Build Native Cross-platform Apps with C#", "2017"],
+    ["Design Patterns in C# and .NET", "2017"],
+    ["ECHT Training Communicatie en Gesprekstechniek", "2017"],
+    ["Unit Testing for C# Developers", "2016"]
+  ],
+  projects: [
+    { id: "fintech", sector: "fintech", sectorL: { nl: "Fintech", en: "Fintech" }, year: "2024 – 2026",
+      title: { nl: "Documentbeheer voor een fiscaal- en boekhoudplatform", en: "Document management for a tax & accounting platform" },
+      problem: { nl: "Het platform moest rapporten genereren en betrouwbaar uitwisselen met meerdere microsystemen, elk met een eigen functie.", en: "The platform had to generate reports and exchange them reliably with several microsystems, each with its own responsibility." },
+      did: { nl: "Het documentbeheersysteem ontworpen, gebouwd en getest. Functionele analyses zelf uitgewerkt en code reviews gedaan om consistentie te bewaken.", en: "Designed, built and tested the document management system. Wrote the functional analyses myself and ran code reviews to keep the codebase consistent." },
+      tech: [".NET Core", "Angular", "Microservices", "Azure DevOps", "Docker"] },
+    { id: "logistics", sector: "logistics", sectorL: { nl: "Logistiek", en: "Logistics" }, year: "2019 – 2024",
+      title: { nl: "Voorspellende koppelingen voor pallets en containers", en: "Predictive integrations for pallets and containers" },
+      problem: { nl: "Klanten wilden vooraf weten wanneer pallets en containers opgehaald, geleverd of onderhouden moesten worden.", en: "Customers wanted to know in advance when pallets and containers should be collected, delivered or serviced." },
+      did: { nl: "Als lead developer/architect microservice-koppelingen met externe partners gebouwd, met berichtenverkeer via RabbitMQ en MassTransit, in een hybride on-prem/Azure-omgeving.", en: "As lead developer/architect, built microservice integrations with external partners, messaging via RabbitMQ and MassTransit, in a hybrid on-prem/Azure environment." },
+      tech: ["Microservices", "RabbitMQ", "MassTransit", "Azure", "Vue.js"] },
+    { id: "energy", sector: "energy", sectorL: { nl: "Energie", en: "Energy" }, year: "2022 – 2023",
+      title: { nl: "Migratie van .NET 6 naar .NET 7", en: "Migrating from .NET 6 to .NET 7" },
+      problem: { nl: "Generieke applicaties en packages, gebruikt door andere teams, moesten zonder verstoring naar een nieuwe .NET-versie.", en: "Shared applications and packages used by other teams had to move to a new .NET version without disruption." },
+      did: { nl: "Het migratieproces geleid in een multidisciplinair team: planning, coördinatie en implementatie. Resultaat: een soepele overgang en merkbaar betere prestaties.", en: "Led the migration in a multidisciplinary team: planning, coordination and implementation. Outcome: a smooth transition and noticeably better performance." },
+      tech: [".NET 7", "Azure DevOps CI/CD", "Cosmos DB", "SonarCloud", "xUnit"] },
+    { id: "mobility", sector: "mobility", sectorL: { nl: "Mobiliteit", en: "Mobility" }, year: "2022 – 2023",
+      title: { nl: "Europees boekingsplatform voor e-choppers", en: "European booking platform for e-choppers" },
+      problem: { nl: "Een leverancier van e-choppers wilde zijn producten boekbaar maken bij hotels en vakantieparken in heel Europa.", en: "An e-chopper supplier wanted its products bookable at hotels and holiday parks across Europe." },
+      did: { nl: "Nieuwbouw van het platform: user stories uitgewerkt tot werkende features met CQRS (MediatR), en de architectuur afgestemd met de architect en de klant.", en: "Built the platform from scratch: turned user stories into working features with CQRS (MediatR) and aligned the architecture with the architect and the client." },
+      tech: [".NET", "CQRS", "Vue.js", "EF Core", "SonarCloud"] }
+  ],
+
+  /* Skills matrix. level: 1 starter · 2 basis · 3 competent · 4 gevorderd · 5 expert. grow: actively improving. Draft self-assessment — adjust freely. */
+  levels: {
+    1: { nl: "Starter", en: "Starter" },
+    2: { nl: "Basis", en: "Basic" },
+    3: { nl: "Competent", en: "Competent" },
+    4: { nl: "Gevorderd", en: "Advanced" },
+    5: { nl: "Expert", en: "Expert" }
+  },
+  skills: [
+    { cat: { nl: "Backend", en: "Backend" }, key: "backend", items: [
+      ["C# / .NET (Core)", 5], ["ASP.NET Core Web API / REST", 5], ["Entity Framework Core / LINQ", 5],
+      ["Microservices", 4], ["CQRS / MediatR", 4], ["RabbitMQ / MassTransit", 4],
+      ["Identity Server / OAuth", 3], ["WPF", 3]
+    ]},
+    { cat: { nl: "Frontend", en: "Frontend" }, key: "frontend", items: [
+      ["HTML5 / CSS3", 4], ["TypeScript / JavaScript", 4], ["Angular", 4], ["Vue.js", 4],
+      ["Blazor", 3], ["React", 2, true], ["Xamarin / .NET MAUI", 2]
+    ]},
+    { cat: { nl: "Data", en: "Data" }, key: "data", items: [
+      ["SQL Server / T-SQL", 5], ["Azure SQL Database", 4], ["Cosmos DB", 3], ["MySQL", 3], ["Oracle / PL/SQL", 2]
+    ]},
+    { cat: { nl: "Cloud & DevOps", en: "Cloud & DevOps" }, key: "cloud", items: [
+      ["Azure DevOps / CI-CD", 4], ["Azure App Service / Functions / Service Bus", 3], ["Docker", 3], ["PowerShell", 3],
+      ["GitHub Actions", 2, true], ["Infrastructure as Code (Bicep / Terraform)", 1, true], ["Kubernetes / AKS", 1, true]
+    ]},
+    { cat: { nl: "Kwaliteit & architectuur", en: "Quality & architecture" }, key: "quality", items: [
+      ["Unit testing (xUnit, Moq, NSubstitute)", 5], ["Code reviews", 5], ["Design patterns / Clean Architecture", 5],
+      ["TDD", 4], ["SonarCloud / SonarQube", 4], ["Observability (App Insights / OpenTelemetry)", 2, true]
+    ]},
+    { cat: { nl: "AI-ondersteund ontwikkelen", en: "AI-assisted development" }, key: "ai", items: [
+      ["GitHub Copilot", 4], ["Claude Code", 3, true], [{ nl: "AI in applicaties (Azure OpenAI / Semantic Kernel)", en: "AI in applications (Azure OpenAI / Semantic Kernel)" }, 2, true]
+    ]},
+    { cat: { nl: "Werkwijze", en: "Ways of working" }, key: "work", items: [
+      ["Scrum / Agile", 5], [{ nl: "Functionele analyse", en: "Functional analysis" }, 4], [{ nl: "Communicatie met stakeholders", en: "Stakeholder communication" }, 4], [{ nl: "Coachen van developers", en: "Coaching developers" }, 3, true]
+    ]}
+  ],
+  growNotes: {
+    nl: "Waar ik nu aan werk: productie-ervaring met React, GitHub Actions (certificering), infrastructure as code en Kubernetes, en AI-functionaliteit in .NET-applicaties.",
+    en: "What I'm working on now: production experience with React, GitHub Actions (certification), infrastructure as code and Kubernetes, and AI features in .NET applications."
+  }
+};
+
+
+/* Updated CV content. The original visual design and bilingual rendering are retained. */
+C.education = C.education.filter(entry => entry.title.nl !== "HAVO");
+C.stack = ".NET · Azure · Blazor · DevOps · A.I.";
+C.about = {
+  nl: ["Sinds 2008 ontwikkel en moderniseer ik software met C# en .NET. Ik werk aan uiteenlopende oplossingen: van complete webapplicaties tot systeemkoppelingen, zowel in bestaande omgevingen als in Azure.", "Ik werk gestructureerd, met aandacht voor softwarekwaliteit en onderhoudbaarheid. Daarbij denk ik mee over technische oplossingen, deel ik graag kennis en zet ik A.I.-tools in waar ze het ontwikkelproces ondersteunen."],
+  en: ["Since 2008, I have developed and modernised software with C# and .NET. I work on a range of solutions, from complete web applications to system integrations, in both existing environments and Azure.", "I work methodically, with a focus on software quality and maintainability. I contribute to technical solutions, enjoy sharing knowledge and use AI tools where they support the development process."]
+};
+C.facts = [
+  { n: ".NET", l: { nl: "ontwikkeling & modernisering", en: "development & modernisation" } },
+  { n: "2008", l: { nl: "actief sinds", en: "active since" } },
+  { n: "4", l: { nl: "certificeringen", en: "certifications" } },
+  { n: "7", l: { nl: "trainingen", en: "training courses" } }
+];
+C.certs = C.certs.filter(c => !c.planned);
+C.trainings = C.trainings.filter(([n]) => ["AI Assisted Development with GitHub Copilot (u2u.be)", "GitHub Copilot in Practice", "Azure Foundations", "Microservices: RabbitMQ with MassTransit", "Microsoft Azure Developer", "Developing with .NET on Microsoft Azure", "Microservices: Fundamentals"].includes(n));
+C.projects[0].year = "2024 – 2026";
+C.projects[0].sectorL = { nl: "Accountancy", en: "Accountancy" };
+C.projects[0].did = { nl: "Functionaliteit ontwikkeld en getest op basis van eigen analyses; een grote workflow opgesplitst in kleinere processen en ontwikkelaars begeleid.", en: "Developed and tested features from my own analyses, split a large workflow into smaller processes and supported developers." };
+C.projects[0].tech = [".NET", "Blazor", "Azure DevOps", "Microservices", "Docker"];
+C.projects[2].problem = { nl: "Authenticatie- en autorisatiecomponenten moesten van .NET 6 naar .NET 7 worden gemigreerd.", en: "Authentication and authorisation components needed to migrate from .NET 6 to .NET 7." };
+C.projects[2].did = { nl: "Bijgedragen aan planning, coördinatie en uitvoering; beveiligingscomponenten aangepast of herbouwd en als NuGet-packages beschikbaar gesteld.", en: "Helped plan, coordinate and execute the migration; adapted or rebuilt security components and made them available as NuGet packages." };
+C.projects[2].tech = [".NET 6/7", "Azure DevOps", "IdentityServer", "NuGet", "xUnit"];
+C.projects[3].year = "2022";
+C.projects[3].sectorL = { nl: "Toerisme & recreatie", en: "Tourism & leisure" };
+C.projects[3].title = { nl: "Multitenant boekingsplatform voor arrangementen", en: "Multi-tenant booking platform for activities" };
+C.projects[3].problem = { nl: "Een nieuw multitenant platform moest gasten van hotels en vakantieparken extra arrangementen laten boeken.", en: "A new multi-tenant platform needed to let hotel and holiday park guests book additional activities." };
+C.projects[3].did = { nl: "User stories uitgewerkt en meegedacht over architectuur, boekings- en betalingsflows en de koppeling met het betalingsplatform via Azure Functions.", en: "Implemented user stories and contributed to architecture, booking and payment flows and the Azure Functions payment integration." };
+C.projects[3].tech = [".NET", "Azure Functions", "Vue 3", "EF Core", "xUnit"];
+C.projects.splice(1, 0, { id: "access-management", sectorL: { nl: "Toegangsbeheer", en: "Access management" }, year: "2024 – 2026", title: { nl: "Bestelproces voor toegangspassen en tokens", en: "Ordering process for access passes and tokens" }, problem: { nl: "Het bestaande bestelproces tussen de organisatie en leveranciers van passen en tokens moest worden vernieuwd.", en: "The existing ordering process between the organisation and suppliers of passes and tokens needed renewal." }, did: { nl: "Binnen een Scrumteam een nieuwe bestelstraat ontwikkeld; wijzigingen worden via berichten verwerkt met Azure Functions en Azure Service Bus.", en: "Developed a new ordering flow in a Scrum team, processing changes through messages with Azure Functions and Azure Service Bus." }, tech: ["Azure Functions", "Azure Service Bus", "Microservices", "Scrum"] });
+// Ratings are retained from the original portfolio as a self-assessment, not from the CV.
+
+
+const allowedSkills = new Set(["C# / .NET (Core)", "ASP.NET Core Web API / REST", "Entity Framework Core / LINQ", "Microservices", "CQRS / MediatR", "RabbitMQ / MassTransit", "Identity Server / OAuth", "HTML5 / CSS3", "TypeScript / JavaScript", "Vue.js", "Blazor", "Xamarin / .NET MAUI", "SQL Server / T-SQL", "Azure SQL Database", "Cosmos DB", "Azure DevOps / CI-CD", "Azure App Service / Functions / Service Bus", "Docker", "GitHub Copilot", "Claude Code", "Scrum / Agile", "TDD", "Design patterns / Clean Architecture", "SonarCloud / SonarQube"]);
+C.skills.forEach(group => { group.items = group.items.filter(item => allowedSkills.has(item[0])); });
+C.skills.find(group => group.key === "frontend").items = C.skills.find(group => group.key === "frontend").items.filter(item => item[0] !== "Vue.js");
+C.skills = C.skills.filter(group => group.items.length);
+const cvSkillNames = {
+  "C# / .NET (Core)": "C# / .NET",
+  "ASP.NET Core Web API / REST": "ASP.NET / Web API",
+  "Entity Framework Core / LINQ": "Entity Framework Core",
+  "CQRS / MediatR": "CQRS",
+  "RabbitMQ / MassTransit": "RabbitMQ",
+  "Identity Server / OAuth": "Identity Server",
+  "Xamarin / .NET MAUI": ".NET MAUI",
+  "SQL Server / T-SQL": "SQL Server"
+};
+C.skills.forEach(group => group.items.forEach(item => { item[0] = cvSkillNames[item[0]] || item[0]; }));
+C.skills.find(group => group.key === "backend").items = C.skills.find(group => group.key === "backend").items.filter(item => item[0] !== "CQRS");
+C.skills.find(group => group.key === "backend").items = C.skills.find(group => group.key === "backend").items.filter(item => item[0] !== "Identity Server");
+C.skills.find(group => group.key === "backend").items.find(item => item[0] === "RabbitMQ")[1] = 3;
+C.skills.find(group => group.key === "data").items.find(item => item[0] === "Cosmos DB")[1] = 2;
+C.skills.find(group => group.key === "frontend").items.find(item => item[0] === "TypeScript / JavaScript")[1] = 3;
+C.skills.find(group => group.key === "frontend").items.forEach(item => {
+  if (item[0] === "Blazor" || item[0] === ".NET MAUI") item[1]++;
+});
+const frontendSkills = C.skills.find(group => group.key === "frontend").items;
+frontendSkills.splice(frontendSkills.findIndex(item => item[0] === ".NET MAUI") + 1, 0, ["React", 2]);
+C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Azure App Service / Functions / Service Bus")[1] = 4;
+C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Azure DevOps / CI-CD")[1] = 3;
+C.skills.find(group => group.key === "quality").items = C.skills.find(group => group.key === "quality").items.filter(item => item[0] !== "SonarCloud / SonarQube");
+C.skills.find(group => group.key === "work").items.find(item => item[0] === "Scrum / Agile")[1] = 4;
+C.skills.find(group => group.key === "ai").items.find(item => item[0] === "Claude Code")[2] = false;
+C.skills.find(group => group.key === "ai").items.find(item => item[0] === "Claude Code")[1] = 4;
+const addCvSkills = (key, items) => C.skills.find(group => group.key === key).items.push(...items.map(name => [name, null]));
+addCvSkills("cloud", ["Git", "GitHub"]);
+C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "Git")[1] = 4;
+C.skills.find(group => group.key === "cloud").items.find(item => item[0] === "GitHub")[1] = 4;
+addCvSkills("work", ["SAFe"]);
+C.skills.find(group => group.key === "work").items.find(item => item[0] === "SAFe")[1] = 2;
+C.skills.push({ cat: { nl: "Tools", en: "Tools" }, key: "tools", items: [["Visual Studio", 4], ["Visual Studio Code", 3], ["Rider", 3]] });
+C.skills.forEach(group => group.items.forEach(item => { if (item[1] === 5) item[1] = 4; }));
+document.querySelector('#skills .band small').innerHTML = '<span class="nl">Mijn technische vaardigheden</span><span class="en">My technical skills</span>';
+
+/* Helpers shared by all samples */
+const T = v => (v && typeof v === "object" && !Array.isArray(v) && "nl" in v)
+  ? `<span class="nl">${v.nl}</span><span class="en" lang="en">${v.en}</span>` : (v ?? "");
+const BI = (nl, en) => T({ nl, en });
+function initLang() {
+  const root = document.documentElement;
+  let lang = "nl";
+  try { lang = localStorage.getItem("ha-lang") || "nl"; } catch (e) {}
+  const apply = l => {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll("[data-setlang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setlang === l)));
+  };
+  apply(lang);
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-setlang]");
+    if (!b) return;
+    apply(b.dataset.setlang);
+    try { localStorage.setItem("ha-lang", b.dataset.setlang); } catch (e) {}
+  });
+}
+function initMobileMenu() {
+  const button = $("menuToggle"), nav = $("mainNav");
+  const close = () => { nav.classList.remove("is-open"); button.setAttribute("aria-expanded", "false"); };
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    nav.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+  });
+  nav.addEventListener("click", event => { if (event.target.closest("a")) close(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") { close(); button.focus(); } });
+  window.matchMedia("(max-width: 820px)").addEventListener("change", close);
+}
+function initTheme() {
+  const root = document.documentElement, button = $("themeToggle"), logo = $("brandLogo");
+  const apply = theme => {
+    root.dataset.theme = theme;
+    button.setAttribute("aria-pressed", String(theme === "dark"));
+    logo.src = theme === "dark" ? "logo/Logo_def_wit_2.png" : "logo/Logo_def_zwart_1.png";
+  };
+  apply(root.dataset.theme === "dark" ? "dark" : "light");
+  button.addEventListener("click", () => {
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(theme);
+    try { localStorage.setItem("ha-theme", theme); } catch (e) {}
+  });
+}
+function copyBtns() {
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(b.dataset.copy);
+        copied = true;
+      }
+    } catch (err) { /* Try the selection-based fallback below. */ }
+    if (!copied) {
+      const input = document.createElement("textarea");
+      input.value = b.dataset.copy;
+      input.setAttribute("readonly", "");
+      input.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(input);
+      input.focus(); input.select(); input.setSelectionRange(0, input.value.length);
+      try { copied = document.execCommand("copy"); } catch (err) { /* Manual copy remains available. */ }
+      input.remove();
+    }
+    if (copied) {
+      b.dataset.done = "1";
+      setTimeout(() => delete b.dataset.done, 1400);
+    } else {
+      const t = b.closest("[data-copywrap]")?.querySelector("[data-copytext]");
+      if (t) { const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      alert(document.documentElement.lang === "en" ? "Copy failed. Please copy the selected text manually." : "Kopiëren is niet gelukt. Kopieer de geselecteerde tekst handmatig.");
+    }
+  });
+}
+const LOGO_MARK = `<svg viewBox="0 0 100 100" aria-hidden="true" class="mark"><path d="M14 0h66a20 20 0 0 1 20 20v52a28 28 0 0 1-28 28H14A14 14 0 0 1 0 86V14A14 14 0 0 1 14 0z" fill="#44B5C8"/><rect x="30" y="20" width="10" height="60" rx="3" fill="#0b0b0b"/><rect x="18" y="36" width="44" height="9" rx="3" fill="#0b0b0b"/><rect x="18" y="55" width="44" height="9" rx="3" fill="#0b0b0b"/><rect x="52" y="12" width="12" height="76" rx="3" fill="#ffffff"/></svg>`;
+const HASH_WM = `<svg viewBox="0 0 500 720" aria-hidden="true"><g fill="currentColor"><rect x="95" y="0" width="105" height="720" rx="44"/><rect x="300" y="0" width="105" height="720" rx="44"/><rect x="0" y="225" width="500" height="85" rx="40"/><rect x="0" y="380" width="500" height="85" rx="40"/></g></svg>`;
+const CONTACT_LINE = `<span class="nl">Bel of mail</span><span class="en" lang="en">Call or email</span>`;
+
+const $ = id => document.getElementById(id);
+const chips = a => `<ul class="chips">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+$("wm1").innerHTML = HASH_WM; $("wm2").innerHTML = HASH_WM;
+$("stack").textContent = C.stack.replaceAll(" · ", ", ");
+const bar = `<div class="wrap">
+  <div class="item" data-copywrap><a data-copytext href="mailto:${C.contact.email}">${C.contact.email}</a><button class="copy" type="button" data-copy="${C.contact.email}">${BI("Kopieer","Copy")}</button></div>
+  <div class="item" data-copywrap><a data-copytext href="tel:${C.contact.phoneHref}">${C.contact.phone}</a><button class="copy" type="button" data-copy="${C.contact.phoneHref}">${BI("Kopieer","Copy")}</button></div></div>`;
+$("bar1").innerHTML = bar; $("bar2").innerHTML = bar;
+$("li").href = C.contact.linkedinHref;
+
+$("about").innerHTML = C.about.nl.map((p,i)=>`<p>${T({nl:p,en:C.about.en[i]})}</p>`).join("");
+$("facts").innerHTML = C.facts.map(f=>`<div><b>${f.n}</b><span>${T(f.l)}</span></div>`).join("");
+
+$("eduCount").textContent = C.education.length;
+$("edu").innerHTML = C.education.map(e=>`<div class="dip"><div class="hd"><h3>${T(e.title)}</h3><span class="yr">${e.years}</span></div></div>`).join("");
+$("certCount").textContent = C.certs.length;
+$("certs").innerHTML = `<tbody>` +
+  C.certs.map(c=>`<tr class="${c.planned?"planned":""}"><td>${c.name}</td><td>${c.planned?`${c.when} ${BI("(gepland)","(planned)")}`:c.year}</td></tr>`).join("") + "</tbody>";
+$("trCount").textContent = C.trainings.length;
+$("trainings").innerHTML = C.trainings.map(([n,y])=>`<li><span>${n}</span><em>${y}</em></li>`).join("");
+
+
+$("projects").innerHTML = C.projects.map(p=>`<article class="proj">
+  <header><span class="s">${T(p.sectorL)}</span><span>${p.year}</span></header>
+  <div class="body"><h3>${T(p.title)}</h3>
+  <dl><div><dt>${BI("Vraagstuk","Challenge")}</dt><dd>${T(p.problem)}</dd></div><div><dt>${BI("Mijn rol &amp; aanpak","My role &amp; approach")}</dt><dd>${T(p.did)}</dd></div></dl>
+  ${chips(p.tech)}</div></article>`).join("");
+
+const pips = l => l == null ? "—" : `<span class="pips lv${l}" aria-label="${l}/5">${[1,2,3,4,5].map(i=>`<span class="pip ${i<=l?"on":""}"></span>`).join("")}</span>`;
+const status = (l,g) => l == null ? BI("Niet beoordeeld","Not rated") : g ? `<span class="tag grow">${BI("Groeipunt","Growing")}</span>` : l>=4 ? `<span class="tag strong">${BI("Sterk","Strong")}</span>` : `<span class="tag ok">${BI("Op niveau","Solid")}</span>`;
+$("legend").innerHTML = [5,4,3,2,1].map(l=>`<span class="k">${pips(l)} ${T(C.levels[l])}</span>`).join("");
+const collapsibleSkills = new Set(C.skills.map(group => group.key));
+$("matrix").innerHTML = `<thead><tr><th>Skill</th><th>${BI("Niveau","Level")}</th><th></th><th>Status</th></tr></thead><tbody>` +
+  C.skills.map(g=>`<tr class="cat"><td colspan="4">${collapsibleSkills.has(g.key) ? `<button type="button" data-skill-group="${g.key}" aria-expanded="false">${T(g.cat)}</button>` : T(g.cat)}</td></tr>` + g.items.map(([n,l,gr])=>`<tr${collapsibleSkills.has(g.key) ? ` data-skill-row="${g.key}" hidden` : ""}><td>${T(n)}</td><td>${pips(l)}</td><td class="lvl">${l == null ? "" : T(C.levels[l])}</td><td>${status(l,gr)}</td></tr>`).join("")).join("") + "</tbody>";
+$("matrix").addEventListener("click", event => {
+  const button = event.target.closest("[data-skill-group]");
+  if (!button) return;
+  const expanded = button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", String(expanded));
+  $("matrix").querySelectorAll(`[data-skill-row="${button.dataset.skillGroup}"]`).forEach(row => { row.hidden = !expanded; });
+});
+initLang(); initMobileMenu(); initTheme(); copyBtns();
+</script>
+</body>
+</html>
